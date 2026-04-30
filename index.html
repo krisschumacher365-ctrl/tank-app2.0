@@ -1,0 +1,716 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tank App">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#05080f">
+    <meta name="application-name" content="Tank App">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <style>
+        :root {
+            --bg: #05080f;
+            --card: rgba(8, 14, 24, 0.78);
+            --card-strong: rgba(10, 18, 31, 0.9);
+            --input-bg: rgba(4, 8, 15, 0.8);
+            --border: rgba(255, 200, 120, 0.22);
+            --accent: #fb923c;
+            --green: #fbbf24;
+            --blue: #38bdf8;
+            --purple: #f87171;
+            --text: #fff7ed;
+            --text-dim: #fde68a;
+            --text-faint: #94a3b8;
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.5);
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html { height: 100%; background: var(--bg); }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            color: var(--text);
+            min-height: 100%;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(120, 180, 255, 0.2), rgba(5, 8, 15, 0) 52%),
+                linear-gradient(180deg, rgba(3, 6, 12, 0.55) 0%, rgba(4, 7, 13, 0.78) 45%, rgba(4, 8, 15, 0.92) 100%),
+                url("../azyrit-stars-1626550 (1).jpg");
+            background-position: center top, center, center;
+            background-size: 100% 100%, 100% 100%, cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed, fixed, fixed;
+        }
+        .safe-area-top { height: var(--safe-top); background: transparent; }
+
+        .header {
+            text-align: center;
+            padding: 26px 20px 14px;
+            background: transparent;
+        }
+        .header h1 {
+            font-size: 1.85rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-shadow: 0 0 24px rgba(97, 185, 255, 0.35);
+        }
+        .header h1 .red { color: var(--accent); }
+        .header .legend {
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: var(--text-faint);
+            letter-spacing: 0.7px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .tab-bar {
+            display: flex;
+            gap: 8px;
+            padding: 0 16px 14px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .tab-bar::-webkit-scrollbar { display: none; }
+        .tab {
+            flex-shrink: 0;
+            padding: 9px 17px;
+            border-radius: 22px;
+            border: 1px solid rgba(176, 212, 255, 0.22);
+            background-image:
+                linear-gradient(rgba(5,8,15,0.55), rgba(5,8,15,0.55)),
+                url("../azyrit-stars-1626550 (1).jpg");
+            background-attachment: fixed, fixed;
+            background-size: cover, cover;
+            background-position: center, center;
+            color: #e8f4ff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+            -webkit-appearance: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+            position: relative;
+            z-index: 1;
+        }
+        .tab:active { transform: scale(0.95); }
+        .tab.active { color: #fff; }
+        .tab.active { background: linear-gradient(140deg, #fb923c, #fbbf24); border-color: rgba(255, 255, 255, 0.35); }
+        .tab.active.green { background: linear-gradient(140deg, #fbbf24, #fde68a); }
+        .tab.active.blue { background: linear-gradient(140deg, #38bdf8, #7dd3fc); }
+        .tab.active.purple { background: linear-gradient(140deg, #f87171, #fca5a5); }
+
+        .rtype-bar { display: flex; gap: 8px; padding: 0 16px 14px; }
+        .rtype {
+            flex: 1;
+            padding: 11px;
+            border-radius: 14px;
+            border: 1px solid rgba(176, 212, 255, 0.22);
+            background-image:
+                linear-gradient(rgba(5,8,15,0.55), rgba(5,8,15,0.55)),
+                url("../azyrit-stars-1626550 (1).jpg");
+            background-attachment: fixed, fixed;
+            background-size: cover, cover;
+            background-position: center, center;
+            color: #e8f4ff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+            text-align: center;
+            -webkit-appearance: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+            position: relative;
+            z-index: 1;
+        }
+        .rtype:active { transform: scale(0.96); }
+        .rtype.active-inc {
+            background-image:
+                linear-gradient(rgba(251,191,36,0.18), rgba(251,191,36,0.18)),
+                url("../azyrit-stars-1626550 (1).jpg");
+            background-attachment: fixed, fixed;
+            background-size: cover, cover;
+            background-position: center, center;
+            color: #fde68a;
+            border-color: #fbbf24;
+            box-shadow: 0 0 18px rgba(251,191,36,0.35);
+        }
+        .rtype.active-drop {
+            background-image:
+                linear-gradient(rgba(251,146,60,0.18), rgba(251,146,60,0.18)),
+                url("../azyrit-stars-1626550 (1).jpg");
+            background-attachment: fixed, fixed;
+            background-size: cover, cover;
+            background-position: center, center;
+            color: #fed7aa;
+            border-color: #fb923c;
+            box-shadow: 0 0 18px rgba(251,146,60,0.35);
+        }
+
+        /* ── Input group card ── */
+        .inputs {
+            padding: 0 16px;
+            position: relative;
+            z-index: 5;
+            margin-bottom: 4px;
+        }
+        .input-group {
+            background-image:
+                linear-gradient(rgba(5,8,15,0.55), rgba(5,8,15,0.55)),
+                url("../azyrit-stars-1626550 (1).jpg");
+            background-attachment: fixed, fixed;
+            background-size: cover, cover;
+            background-position: center, center;
+            border: 1px solid rgba(176, 212, 255, 0.18);
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+            overflow: hidden;
+        }
+        .field {
+            position: relative;
+            display: flex;
+            align-items: stretch;
+        }
+        .field-inner {
+            position: relative;
+            z-index: 1;
+        }
+        /* divider between rows */
+        .field + .field {
+            border-top: 1px solid rgba(176, 212, 255, 0.1);
+        }
+        /* coloured left accent bar */
+        .field::before {
+            content: '';
+            display: block;
+            width: 4px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, #fb923c, #fbbf24);
+            border-radius: 0;
+        }
+        .field.field-green::before { background: linear-gradient(180deg, #fbbf24, #fde68a); }
+        .field.field-blue::before  { background: linear-gradient(180deg, #38bdf8, #7dd3fc); }
+        .field.field-purple::before { background: linear-gradient(180deg, #f87171, #fca5a5); }
+
+        .field-inner {
+            flex: 1;
+            padding: 14px 18px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .field label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #c7dcff;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin: 0;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+        }
+        .field label .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: linear-gradient(140deg, #fb923c, #fbbf24);
+            color: #1a0a00;
+            font-weight: 900;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(251, 146, 60, 0.45);
+            overflow: hidden;
+            padding: 0;
+        }
+        .field label .badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px;
+        }
+        .field label .badge.green {
+            background: linear-gradient(140deg, #fbbf24, #fde68a);
+            color: #1a1000;
+            box-shadow: 0 3px 10px rgba(251, 191, 36, 0.45);
+        }
+        .field label .badge.blue {
+            background: linear-gradient(140deg, #38bdf8, #7dd3fc);
+            color: #071e2b;
+            box-shadow: 0 3px 10px rgba(56, 189, 248, 0.45);
+        }
+        .field label .badge.purple {
+            background: linear-gradient(140deg, #f87171, #fca5a5);
+            color: #2b0808;
+            box-shadow: 0 3px 10px rgba(248, 113, 113, 0.45);
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            color: #ffffff;
+            font-size: 2rem;
+            font-weight: 800;
+            outline: none;
+            touch-action: manipulation;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            transition: color 0.2s;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+        }
+        input[type="number"]:focus { color: #ffffff; }
+        input[type="number"]::placeholder { color: rgba(141, 168, 203, 0.35); font-weight: 400; font-size: 1.4rem; }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; }
+        /* subtle active row highlight */
+        .field:focus-within {
+            background: rgba(97, 185, 255, 0.04);
+        }
+        .field:focus-within label { color: var(--text-dim); }
+
+        .results { padding: 14px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+        .result-card {
+            background-image:
+                linear-gradient(rgba(5,8,15,0.55), rgba(5,8,15,0.55)),
+                url("../azyrit-stars-1626550 (1).jpg");
+            background-attachment: fixed, fixed;
+            background-size: cover, cover;
+            background-position: center, center;
+            border-radius: 18px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.15s;
+            position: relative;
+        }
+        .result-card .left,
+        .result-card .value {
+            position: relative;
+            z-index: 1;
+        }
+        .result-card:active { transform: scale(0.98); }
+        .result-card .left h2 {
+            font-size: 0.68rem;
+            color: #c7dcff;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+        }
+        .result-card .left .formula {
+            font-size: 0.63rem;
+            color: #8da8cb;
+            font-family: 'SF Mono', 'Courier New', monospace;
+            margin-top: 3px;
+            opacity: 0.9;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+        }
+        .result-card .value {
+            font-size: 2.35rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            min-width: 110px;
+            text-align: right;
+        }
+        .result-card.increase { border-left: 5px solid #fbbf24; }
+        .result-card.increase .left h2 { color: #fbbf24; }
+        .result-card.increase .value { color: #fbbf24; text-shadow: 0 0 18px rgba(251,191,36,0.5); }
+        .result-card.drop { border-left: 5px solid #fb923c; }
+        .result-card.drop .left h2 { color: #fb923c; }
+        .result-card.drop .value { color: #fb923c; text-shadow: 0 0 18px rgba(251,146,60,0.5); }
+        .result-card.blue-card { border-left: 5px solid #38bdf8; }
+        .result-card.blue-card .left h2 { color: #38bdf8; }
+        .result-card.blue-card .value { color: #38bdf8; text-shadow: 0 0 18px rgba(56,189,248,0.5); }
+        .result-card.purple-card { border-left: 5px solid #f87171; }
+        .result-card.purple-card .left h2 { color: #f87171; }
+        .result-card.purple-card .value { color: #f87171; text-shadow: 0 0 18px rgba(248,113,113,0.5); }
+
+        .actions { padding: 18px 16px 0; display: flex; gap: 10px; }
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            border: none;
+            transition: all 0.15s;
+            -webkit-appearance: none;
+            letter-spacing: 0.2px;
+            box-shadow: var(--shadow);
+        }
+        .btn:active { transform: scale(0.96); }
+        .btn-clear {
+            background: var(--card);
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(8px);
+        }
+        .btn-clear:active { background: rgba(12, 20, 34, 0.92); }
+        .btn-save {
+            background: linear-gradient(140deg, #ff5274, #ff7b92);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(255, 95, 125, 0.36);
+        }
+        .btn-save:active { filter: brightness(0.95); }
+
+        .history {
+            padding: 22px 16px;
+            padding-bottom: calc(22px + var(--safe-bottom));
+        }
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .history-header h3 {
+            font-size: 0.72rem;
+            color: var(--text-faint);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+        }
+        .history-header button {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .history-list { display: flex; flex-direction: column; gap: 8px; }
+        .history-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(8px);
+        }
+        .history-item .h-inputs { color: var(--text-dim); font-weight: 600; }
+        .history-item .h-results { display: flex; gap: 12px; font-weight: 800; font-size: 0.84rem; }
+        .history-item .h-inc { color: var(--green); }
+        .history-item .h-drop { color: var(--accent); }
+        .history-item .h-time { font-size: 0.65rem; color: var(--text-faint); margin-top: 3px; }
+        .empty-history { text-align: center; color: var(--text-faint); font-size: 0.78rem; padding: 24px; }
+
+        @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.04)} 100%{transform:scale(1)} }
+        .pop { animation: pop 0.22s ease; }
+        .hidden { display: none !important; }
+
+        @media (max-width: 480px) {
+            .header h1 { font-size: 1.62rem; }
+            .result-card .value { font-size: 2.05rem; min-width: 96px; }
+            .tab { font-size: 0.77rem; padding: 8px 14px; }
+            .field label { font-size: 0.74rem; }
+        }
+    </style>
+    </style>
+</head>
+<body>
+    <div class="safe-area-top"></div>
+    <div class="header">
+        <h1><span class="red">TANK</span> <span style="color:var(--text)">APP</span></h1>
+        <div class="legend">x = trucks &bull; &Delta; = tank % &bull; t = hours &bull; P = production</div>
+    </div>
+
+    <!-- Solve-for tab bar -->
+    <div class="tab-bar">
+        <button class="tab active"        data-mode="0">🚰 Production +/-</button>
+        <button class="tab blue"          data-mode="2">Tank % (&Delta;)</button>
+    </div>
+
+    <!-- Result type toggle (hidden in mode 0) -->
+    <div class="rtype-bar hidden" id="rtypeBar">
+        <button class="rtype active-inc"  data-rtype="inc">▲ Use Increase Equation</button>
+        <button class="rtype"             data-rtype="drop">▼ Use Decrease Equation</button>
+    </div>
+
+    <div class="inputs">
+        <div class="input-group">
+            <div class="field" id="fieldX">
+                <div class="field-inner">
+                    <label><span class="badge"><img src="rauschenberger-transport-3209864.jpg" alt="truck"></span> Trucks Loaded</label>
+                    <input type="number" id="x" placeholder="0" inputmode="decimal" enterkeyhint="next" autofocus>
+                </div>
+            </div>
+            <div class="field field-green" id="fieldD">
+                <div class="field-inner">
+                    <label><span class="badge green"><img src="joenomias-oil-tank-3267895.jpg" alt="tank"></span> Tank % Change</label>
+                    <input type="number" id="delta" placeholder="0" inputmode="decimal" enterkeyhint="next">
+                </div>
+            </div>
+            <div class="field field-blue" id="fieldT">
+                <div class="field-inner">
+                    <label><span class="badge blue"><img src="janson_g-clock-2939420 (1).png" alt="clock"></span> Time (hours)</label>
+                    <input type="number" id="t" placeholder="0" inputmode="decimal" enterkeyhint="done">
+                </div>
+            </div>
+            <div class="field field-green hidden" id="fieldR">
+                <div class="field-inner">
+                    <label><span class="badge green" id="badgeR"><img src="still_photography-smoke-637620.jpg" alt="production"></span> <span id="labelR">Production Value</span></label>
+                    <input type="number" id="r" placeholder="0" inputmode="decimal" enterkeyhint="done">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mode 0: two result cards -->
+    <div class="results" id="results0">
+        <div class="result-card increase" id="cardInc">
+            <div class="left">
+                <h2>Production +</h2>
+                <div class="formula">(41x + &Delta;%&times;70) / t &times; 2.454</div>
+            </div>
+            <div class="value" id="resInc">&mdash;</div>
+        </div>
+        <div class="result-card drop" id="cardDrop">
+            <div class="left">
+                <h2>Production -</h2>
+                <div class="formula">(41x &minus; &Delta;%&times;70) / t &times; 2.454</div>
+            </div>
+            <div class="value" id="resDrop">&mdash;</div>
+        </div>
+    </div>
+
+    <!-- Tank % solve mode: single result card -->
+    <div class="results hidden" id="results1">
+        <div class="result-card increase" id="cardSingle">
+            <div class="left">
+                <h2 id="singleLabel">Tank % Change</h2>
+                <div class="formula" id="singleFormula"></div>
+            </div>
+            <div class="value" id="resSingle">&mdash;</div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-clear" id="btnClear">Clear</button>
+        <button class="btn btn-save"  id="btnSave">Save Entry</button>
+    </div>
+
+    <div class="history">
+        <div class="history-header">
+            <h3>History</h3>
+            <button id="btnClearHistory">Clear All</button>
+        </div>
+        <div class="history-list" id="historyList">
+            <div class="empty-history">No entries yet</div>
+        </div>
+    </div>
+
+    <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(function(){});
+    }
+
+    (function() {
+        var mode  = 0;
+        var rtype = 'inc';
+
+        var xEl    = document.getElementById('x');
+        var dEl    = document.getElementById('delta');
+        var tEl    = document.getElementById('t');
+        var rEl    = document.getElementById('r');
+
+        var fieldX = document.getElementById('fieldX');
+        var fieldD = document.getElementById('fieldD');
+        var fieldT = document.getElementById('fieldT');
+        var fieldR = document.getElementById('fieldR');
+
+        var rtypeBar   = document.getElementById('rtypeBar');
+        var results0   = document.getElementById('results0');
+        var results1   = document.getElementById('results1');
+        var resInc     = document.getElementById('resInc');
+        var resDrop    = document.getElementById('resDrop');
+        var resSingle  = document.getElementById('resSingle');
+        var cardInc    = document.getElementById('cardInc');
+        var cardDrop   = document.getElementById('cardDrop');
+        var cardSingle = document.getElementById('cardSingle');
+        var singleLabel   = document.getElementById('singleLabel');
+        var singleFormula = document.getElementById('singleFormula');
+        var labelR = document.getElementById('labelR');
+        var badgeR = document.getElementById('badgeR');
+        var histList   = document.getElementById('historyList');
+        var btnSave    = document.getElementById('btnSave');
+
+        var hist = [];
+        try { hist = JSON.parse(localStorage.getItem('tankAppHist') || '[]'); } catch(e) {}
+        renderHistory();
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                mode = parseInt(this.dataset.mode);
+                document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('active'); });
+                this.classList.add('active');
+                updateLayout();
+                calc();
+            });
+        });
+
+        // Result type toggle
+        document.querySelectorAll('.rtype').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                rtype = this.dataset.rtype;
+                document.querySelectorAll('.rtype').forEach(function(b) {
+                    b.classList.remove('active-inc', 'active-drop');
+                });
+                this.classList.add(rtype === 'inc' ? 'active-inc' : 'active-drop');
+                updateRLabel();
+                calc();
+            });
+        });
+
+        function updateLayout() {
+            var rev = mode !== 0;
+            rtypeBar.classList.toggle('hidden', !rev);
+            results0.classList.toggle('hidden',  rev);
+            results1.classList.toggle('hidden', !rev);
+
+            fieldX.classList.remove('hidden');
+            fieldD.classList.toggle('hidden', mode === 2);
+            fieldT.classList.remove('hidden');
+            fieldR.classList.toggle('hidden', !rev);
+
+            if (rev) {
+                singleLabel.textContent = 'Tank % Change';
+                cardSingle.className    = 'result-card blue-card';
+            }
+
+            btnSave.style.opacity = mode === 0 ? '1' : '0.35';
+            updateRLabel();
+        }
+
+        function updateRLabel() {
+            if (mode === 0) return;
+            var isInc = rtype === 'inc';
+            labelR.textContent          = 'Production Value';
+            badgeR.innerHTML            = '<img src="still_photography-smoke-637620.jpg" alt="production" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;">';
+            badgeR.style.background     = 'transparent';
+            badgeR.style.boxShadow      = 'none';
+            var formulas = {
+                2: { inc:  '(R\u00D7t/2.454 \u2212 41x) / 70',
+                     drop: '(41x \u2212 R\u00D7t/2.454) / 70' }
+            };
+            if (formulas[mode]) singleFormula.textContent = formulas[mode][rtype];
+        }
+
+        function calc() {
+            if      (mode === 0) return calcMode0();
+              else if (mode === 2) calcMode2();
+        }
+
+        // ── Mode 0: solve for Inc & Drop (default) ─────────────────
+        function calcMode0() {
+            var x = parseFloat(xEl.value);
+            var d = parseFloat(dEl.value);
+            var t = parseFloat(tEl.value);
+            if (isNaN(x) || isNaN(d) || isNaN(t) || t === 0) {
+                resInc.textContent = '\u2014'; resDrop.textContent = '\u2014';
+                return { inc: null, drop: null };
+            }
+            var inc  = ((41 * x + d * 70) / t) * 2.454;
+            var drop = ((41 * x - d * 70) / t) * 2.454;
+            resInc.textContent  = inc.toFixed(2);
+            resDrop.textContent = drop.toFixed(2);
+            pop([cardInc, cardDrop]);
+            return { inc: inc, drop: drop };
+        }
+
+        // ── Mode 2: solve for delta (tank %) ────────────────────────
+        // inc  formula => d = (R*t/2.454 - 41*x) / 70
+        // drop formula => d = (41*x - R*t/2.454) / 70
+        function calcMode2() {
+            var x = parseFloat(xEl.value);
+            var t = parseFloat(tEl.value);
+            var r = parseFloat(rEl.value);
+            if (isNaN(x) || isNaN(t) || isNaN(r) || t === 0) { resSingle.textContent = '\u2014'; return; }
+            var d = rtype === 'inc'
+                ? (r * t / 2.454 - 41 * x) / 70
+                : (41 * x - r * t / 2.454) / 70;
+            resSingle.textContent = d.toFixed(2);
+            pop([cardSingle]);
+        }
+
+        function pop(cards) {
+            cards.forEach(function(c) {
+                c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+            });
+        }
+
+        [xEl, dEl, tEl, rEl].forEach(function(el) { el.addEventListener('input', calc); });
+        xEl.addEventListener('keydown', function(e) {
+            if (e.key !== 'Enter') return;
+            if (mode === 2) tEl.focus(); else dEl.focus();
+        });
+        dEl.addEventListener('keydown', function(e) { if (e.key === 'Enter') tEl.focus(); });
+        tEl.addEventListener('keydown', function(e) { if (e.key === 'Enter') tEl.blur(); });
+        rEl.addEventListener('keydown', function(e) { if (e.key === 'Enter') rEl.blur(); });
+
+        btnSave.addEventListener('click', function() {
+            if (mode !== 0) return;
+            var r = calcMode0();
+            if (!r || r.inc === null) return;
+            hist.unshift({
+                x: parseFloat(xEl.value), d: parseFloat(dEl.value), t: parseFloat(tEl.value),
+                inc: r.inc.toFixed(2), drop: r.drop.toFixed(2), ts: new Date().toLocaleString()
+            });
+            if (hist.length > 50) hist.pop();
+            save(); renderHistory();
+        });
+
+        document.getElementById('btnClear').addEventListener('click', function() {
+            xEl.value = ''; dEl.value = ''; tEl.value = ''; rEl.value = '';
+            resInc.textContent = '\u2014'; resDrop.textContent = '\u2014';
+            resSingle.textContent = '\u2014';
+            if (mode === 0) xEl.focus();
+        });
+
+        document.getElementById('btnClearHistory').addEventListener('click', function() {
+            if (!confirm('Clear all history?')) return;
+            hist = []; save(); renderHistory();
+        });
+
+        function save() { try { localStorage.setItem('tankAppHist', JSON.stringify(hist)); } catch(e) {} }
+
+        function renderHistory() {
+            if (hist.length === 0) { histList.innerHTML = '<div class="empty-history">No entries yet</div>'; return; }
+            histList.innerHTML = hist.map(function(h) {
+                return '<div class="history-item"><div><div class="h-inputs">x=' + h.x + '  \u0394=' + h.d + '%  t=' + h.t + 'h</div>' +
+                    '<div class="h-time">' + h.ts + '</div></div>' +
+                    '<div class="h-results"><span class="h-inc">P+ ' + h.inc + '</span>' +
+                    '<span class="h-drop">P- ' + h.drop + '</span></div></div>';
+            }).join('');
+        }
+    })();
+    </script>
+</body>
+</html>
