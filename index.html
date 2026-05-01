@@ -32,7 +32,7 @@
             --safe-bottom: env(safe-area-inset-bottom, 0px);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        html { height: 100%; background: var(--bg); }
+        html { height: 100%; font-size: clamp(16px, 4.8vw, 22px); background: var(--bg); }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
             color: var(--text);
@@ -41,6 +41,8 @@
             -webkit-overflow-scrolling: touch;
             -webkit-font-smoothing: antialiased;
             background-color: var(--bg);
+            min-height: 100dvh;
+            width: 100%;
             padding-bottom: env(safe-area-inset-bottom, 0px);
             background-image:
                 radial-gradient(circle at 50% 0%, rgba(120, 180, 255, 0.2), rgba(5, 8, 15, 0) 52%),
@@ -214,7 +216,7 @@
             display: flex;
             align-items: center;
             gap: 9px;
-            font-size: 0.7rem;
+            font-size: 0.82rem;
             font-weight: 800;
             color: #c7dcff;
             text-transform: uppercase;
@@ -426,10 +428,14 @@
         .hidden { display: none !important; }
 
         @media (max-width: 480px) {
-            .header h1 { font-size: 1.62rem; }
-            .result-card .value { font-size: 2.05rem; min-width: 96px; }
-            .tab { font-size: 0.77rem; padding: 8px 14px; }
-            .field label { font-size: 0.74rem; }
+            .header h1 { font-size: 1.9rem; }
+            .result-card .value { font-size: 2.5rem; min-width: 100px; }
+            .tab { font-size: 0.88rem; padding: 11px 18px; }
+            .field label { font-size: 0.88rem; }
+            .field label .badge { width: 52px; height: 52px; }
+            input[type="number"] { font-size: 2.2rem; }
+            .result-card { padding: 20px 18px; }
+            .field-inner { padding: 16px 18px 14px; }
         }
     </style>
     </style>
